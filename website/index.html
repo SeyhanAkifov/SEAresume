@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seyhan Akifov Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* ================= GLOBAL ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Helvetica, sans-serif;
+            background: #0f0f0f;
+            color: #f0f0f0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        body {
+            background: linear-gradient(-45deg, #1f1f2e, #2e3b55, #3a2e5f, #4e3b7f);
+            background-size: 400% 400%;
+            animation: gradientShift 30s ease infinite;
+        }
+
+
+        body::before {
+            content: "";
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: rgba(0, 209, 255, 0.2);
+            border-radius: 50%;
+            top: -150px;
+            left: -150px;
+            z-index: 0;
+            filter: blur(100px);
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 100, 200, 0.15);
+            border-radius: 50%;
+            bottom: -100px;
+            right: -100px;
+            z-index: 0;
+            filter: blur(80px);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            display: block;
+        }
+
+        /* ================= HEADER ================= */
+        /* header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 40px; background: #111; position:sticky; top:0; z-index:1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+.header-title { font-family: 'Brush Script MT', cursive; font-size:2rem; color:#00d1ff; }
+.nav { display:flex; gap:20px; }
+.nav a { padding:10px 15px; transition:0.3s; border-radius:6px; }
+.nav a:hover { background:#00d1ff; color:#111; } */
+
+        /* Header Basis */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #222;
+            padding: 10px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-logo img {
+            height: 50px;
+        }
+
+        /* Navigation */
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-list li a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .nav-list li a:hover {
+            background: #26e6ff;
+            color: #000;
+        }
+
+        /* Hamburger Menü */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        /* ================= HERO ================= */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(180deg, #0f0f0f, #1a1a1a);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #00d1ff;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+        }
+
+        /* ================= BUTTON ================= */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            font-weight: 600;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #00d1ff, #6a74ff);
+            color: #111;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 209, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 209, 255, 0.5);
+        }
+
+        /* ================= SECTIONS ================= */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ================= TIMELINE ================= */
+        .timeline {
+            position: relative;
+            margin: 50px 0;
+            padding-left: 50px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 25px;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: #00d1ff;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            padding-left: 40px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            background: #111;
+            border: 4px solid #00d1ff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0, 209, 255, 0.5);
+        }
+
+        .timeline-item h3 {
+            color: #00d1ff;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item p {
+            background: #222;
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ================= PROJECTS ================= */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 209, 255, 0.5);
+        }
+
+        .project-card h2 {
+            color: #00d1ff;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            margin-bottom: 10px;
+        }
+
+        .project-card .links a {
+            display: inline-block;
+            margin-right: 10px;
+            padding: 8px 15px;
+            background: #00d1ff;
+            color: #111;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .project-card .links a:hover {
+            background: #6a74ff;
+        }
+
+        /* ================= PDF ================= */
+        .pdf-wrapper {
+            margin: 50px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .pdf-wrapper iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+        }
+
+        /* ================= CONTACT ================= */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .contact-card {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 209, 255, 0.5);
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #00d1ff;
+        }
+
+        .contact-card p {
+            margin-top: 5px;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            padding: 30px;
+            text-align: center;
+            background: #111;
+            color: #888;
+        }
+
+        /* ========== Certificates Scroll ========== */
+        .certificates-scroll {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 20px 0;
+            scroll-behavior: smooth;
+        }
+
+        .certificates-scroll::-webkit-scrollbar {
+            height: 10px;
+        }
+
+        .certificates-scroll::-webkit-scrollbar-thumb {
+            background: #00d1ff;
+            border-radius: 10px;
+        }
+
+        .certificate-card {
+            flex: 0 0 250px;
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 209, 255, 0.5);
+        }
+
+        .certificate-card h3 {
+            color: #00d1ff;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .certificate-card p {
+            color: #ccc;
+            font-size: 1rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 90px;
+            width: 120px;
+            width: auto;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 10px #26e6ff);
+        }
+
+        @media(max-width:768px) {
+            .certificates-scroll {
+                gap: 15px;
+                padding: 10px 0;
+            }
+
+            .certificate-card {
+                flex: 0 0 200px;
+                padding: 15px;
+            }
+        }
+
+        /* ================= MEDIA ================= */
+        @media(max-width:768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Responsive Breakpoints */
+        @media screen and (max-width:1024px) {
+            .project-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media screen and (max-width:768px) {
+            .nav-list {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .project-list {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media screen and (max-width:480px) {
+            .contact-list {
+                flex-direction: column;
+            }
+
+            .certificates-slider img {
+                height: 180px;
+            }
+        }
+
+        @media screen and (max-width:768px) {
+            .nav-list {
+                position: absolute;
+                top: 70px;
+                right: 0;
+                background: #222;
+                flex-direction: column;
+                width: 200px;
+                padding: 20px;
+                border-radius: 8px;
+                transform: translateX(100%);
+                transition: transform 0.3s ease-in-out;
+            }
+
+            .nav-list.active {
+                transform: translateX(0%);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <!-- HEADER -->
+    <!-- <header>
+     <div class="header-logo">
+            <img src="Logo2.png" alt="Seyhan Akifov Logo" class="logo-img">
+        </div>
+    <nav class="nav">
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header> -->
+
+    <header>
+        <div class="header-logo">
+            <img class="logo-img" src="logo.png" alt="Logo">
+        </div>
+        <nav>
+            <ul class="nav-list" id="nav-list">
+                <li><a href="#projects">My Projects</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Hi, I'm Seyhan Akifov</h1>
+            <h2>Full-Stack & Enterprise Solutions Developer</h2>
+            <p>
+                I create robust, scalable software solutions that transform complex business requirements into
+                efficient, maintainable systems.
+                My experience spans enterprise-grade applications, cloud-native architectures, and modern web platforms,
+                enabling organizations
+                to optimize workflows, enhance productivity, and accelerate digital transformation.
+                I thrive in bridging business needs with technical solutions, delivering value through reliable,
+                high-performance software.
+            </p>
+        </div>
+    </section>
+
+    <!-- TIMELINE / CERTIFICATES -->
+    <section id="certificates">
+        <header>
+            <h2>Certificates & Achievements</h2>
+        </header>
+        <div class="certificates-scroll">
+            <!-- Beispiel Zertifikate -->
+            <div class="certificate-card">
+                <h3>Microsoft Certified: Azure Fundamentals</h3>
+                <p class="certificate-info">Advanced .NET Core Development – Best Practices & Enterprise Solutions</p>
+            </div>
+            <div class="certificate-card">
+                <h3>Acumatica ERP Developer</h3>
+                <p class="certificate-info">Advanced .NET Core Development – Best Practices & Enterprise Solutions</p>
+            </div>
+            <div class="certificate-card">
+                <h3>Data Migration Expert</h3>
+                <p class="certificate-info">Advanced .NET Core Development – Best Practices & Enterprise Solutions</p>
+            </div>
+            <div class="certificate-card">
+                <h3>Fullstack Web Development</h3>
+                <p class="certificate-info">Advanced .NET Core Development – Best Practices & Enterprise Solutions</p>
+            </div>
+            <div class="certificate-card">
+                <h3>Entity Framework Core Specialist</h3>
+                <p class="certificate-info">Advanced .NET Core Development – Best Practices & Enterprise Solutions</p>
+            </div>
+            <div class="certificate-card">
+                <h3>ASP.NET Core MVC Expert</h3>
+                <p class="certificate-info">Advanced .NET Core Development – Best Practices & Enterprise Solutions</p>
+            </div>
+            <div class="certificate-card">
+                <h3>JavaScript Advanced</h3>
+                <p class="certificate-info">Advanced .NET Core Development – Best Practices & Enterprise Solutions</p>
+            </div>
+            <div class="certificate-card">
+                <h3>React & Redux Professional</h3>
+                <p class="certificate-info">Advanced .NET Core Development – Best Practices & Enterprise Solutions</p>
+            </div>
+            <div class="certificate-card">
+                <h3>SQL Server Expert</h3>
+                <p class="certificate-info">Advanced .NET Core Development – Best Practices & Enterprise Solutions</p>
+            </div>
+            <div class="certificate-card">
+                <h3>Acumatica Financials Customization</h3>
+                <p class="certificate-info">Advanced .NET Core Development – Best Practices & Enterprise Solutions</p>
+            </div>
+            <div class="certificate-card">
+                <h3>Agile & Scrum Professional</h3>
+                <p class="certificate-info">Advanced .NET Core Development – Best Practices & Enterprise Solutions</p>
+            </div>
+            <div class="certificate-card">
+                <h3>CI/CD & DevOps Basics</h3>
+                <p class="certificate-info">Advanced .NET Core Development – Best Practices & Enterprise Solutions</p>
+            </div>
+            <!-- Weitere Zertifikate einfach hier hinzufügen -->
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <header>
+            <h2>Projects</h2>
+        </header>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h2>More Movies</h2>
+                <img src="MoreMovies.png" alt="More Movies">
+                <p>App for sharing trailers, commenting, rating and cinema calendars.</p>
+                <p>C# / Asp.Net Core / MVC / SQL / JS / SignalR</p>
+                <div class="links">
+                    <a href="#">Source Code</a>
+                    <a href="#">Web Site</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <h2>Find Home</h2>
+                <img src="FinHome.png" alt="Find Home">
+                <p>Educational App for selling and renting houses. Full CRUD and likes.</p>
+                <p>React / Asp.Net API / REST / JS</p>
+                <div class="links">
+                    <a href="#">Source Code Web App</a>
+                    <a href="#">Source Code API</a>
+                    <a href="#">Web Site</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <h2>Find Home</h2>
+                <img src="FinHome.png" alt="Bizz App">
+                <p>Educational App for selling and renting houses. Full CRUD and likes.</p>
+                <p>React / Asp.Net API / REST / JS</p>
+                <div class="links">
+                    <a href="#">Source Code Web App</a>
+                    <a href="#">Source Code API</a>
+                    <a href="#">Web Site</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PDF RESUME -->
+    <section id="resume">
+        <header>
+            <h2>Resume</h2>
+        </header>
+        <div class="pdf-wrapper">
+            <iframe src="Seyhan_Resume_2025.pdf"></iframe>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <header>
+            <h2>Contact</h2>
+        </header>
+        <div class="contact-grid">
+            <div class="contact-card"><a href="https://github.com/SeyhanAkifov?tab=repositories" target="_blank"
+                    class="main-contact-item">
+                    <i class="fab fa-github fa-3x"></i>
+                    <p>Github</p>
+                </a></div>
+            <div class="contact-card"><a href="https://www.linkedin.com/in/seyhan-akifov-7084131b4" target="_blank"
+                    class="main-contact-item">
+                    <i class="fab fa-linkedin fa-3x"></i>
+                    <p>LinkedIn</p>
+                </a></div>
+            <div class="contact-card"><i class="fas fa-phone-square fa-3x"></i>
+                <p>+49 XXX XXX</p>
+            </div>
+            <div class="contact-card"><i class="fas fa-envelope-square fa-3x"></i>
+                <p>Email@example.com</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>©2025 Seyhan Akifov. Designed by Seyhan Akifov.</p>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navList = document.getElementById('nav-list');
+
+        hamburger.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+    </script>
+</body>
+
+</html>
